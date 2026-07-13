@@ -1,16 +1,30 @@
 # LifeMetrics
 LifeMetrics is a personal analytics dashboard for habit tracking and trend intelligence. Effortlessly monitor sleep, study, exercise, and mood through an intuitive interface. Gain actionable insights into your daily vitality, set smart goals, and stay on track with your personal development journey.
 
-## 📊 LifeMetrics
-LifeMetrics is a personal analytics dashboard built to monitor, analyze, and optimize daily habits. By tracking key metrics like sleep, study, and physical activity, LifeMetrics provides data-driven insights to help users improve their well-being and productivity.
+📊 LifeMetrics: Personal Analytics Dashboard
+LifeMetrics is a professional-grade personal analytics platform designed to bridge the gap between daily habit tracking and actionable trend intelligence. It moves beyond simple logging to provide a holistic view of your well-being through data-driven insights.
 
-### ✨ Features
-- **Vitality Radar:** A comprehensive score blending multiple health inputs.
-- **Trend Intelligence:** Visualize correlations between sleep, mood, and productivity.
-- **Goal Setting:** Define and track actionable weekly habits.
-- **Achievement System:** Stay motivated with unlocks and streaks.
+✨ Core Features
+Wellness Radar: A centralized "Vitality Score" that synthesizes sleep, mood, hydration, and energy levels into a single, understandable metric.
 
-### 🛠 Tech Stack
-[Insert your specific stack here, e.g., Next.js, Tailwind CSS, etc.]
+Smart Goal Planning: Dynamic goal setting that pushes you toward recovery (sleep targets), sustained deep work (study hours), and physical wellness (movement goals).
+
+Trend Intelligence: Advanced analytics that map correlations between disparate habits—helping you understand how your sleep impacts your mood or how exercise boosts your study efficiency.
+
+Gamified Momentum: Achievement-based tracking with a badge system to maintain consistency and user engagement.
+
+Contextual Awareness: Integrated weather data to provide environmental context to your daily performance.
+
+🛠 Technical Architecture
+Dashboard Engine: High-performance interface for real-time visualization of personal health and productivity data.
+
+Data Synthesis: Calculates complex metrics (e.g., Weekly Vitality Score) from raw user input across sleep, study, exercise, mood, and hydration.
+
+Predictive Insights: Provides "Champion" notifications to suggest behavioral changes based on historical patterns.
+
+📈 Current Data Points
+Primary Metrics: Sleep (hours), Study (hours), Exercise (minutes), Mood (1-10 scale), and Water Intake.
+
+Visualization: Time-series tracking of activity logs to visualize long-term trends and habit momentum.
 
 
