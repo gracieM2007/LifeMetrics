@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LifeMetrics • Personal Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="sidebar__brand">LifeMetrics</div>
+            <nav class="sidebar__nav">
+                <button class="nav-item active" data-section="dashboard">Dashboard</button>
+                <button class="nav-item" data-section="habits">Habits</button>
+                <button class="nav-item" data-section="analytics">Analytics</button>
+                <button class="nav-item" data-section="insights">Insights</button>
+                <button class="nav-item" data-section="settings">Settings</button>
+            </nav>
+            <div class="sidebar__footer"></div>
+        </aside>
+        <main class="content">
+            <header class="topbar">
+                <div class="topbar__heading">
+                    <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+                    <div>
+                        <h1>LifeMetrics</h1>
+                        <p>Personal analytics dashboard for habit momentum and trend intelligence.</p>
+                    </div>
+                </div>
+                <div class="status-pill">Ready</div>
+            </header>
+            <section id="dashboard" class="panel active">
+                <div class="welcome-banner" id="welcome-banner">
+                    <div>
+                        <span class="pill">New feature</span>
+                        <h2>Welcome back, champion!</h2>
+                        <p id="welcome-copy">We created a smart habit goal for you today. Keep the momentum alive.</p>
+                    </div>
+                    <button class="btn btn-secondary" id="dismiss-welcome">Got it</button>
+                </div>
+                <div class="dashboard-highlight-row">
+                    <section class="wellness-card">
+                        <div class="wellness-head">
+                            <div>
+                                <span class="pill">Wellness radar</span>
+                                <h2>Daily vitality</h2>
+                            </div>
+                            <div class="wellness-value" id="wellness-score">--%</div>
+                        </div>
+                        <canvas id="wellness-ring"></canvas>
+                        <p class="note">Your current wellness score blends sleep, mood, hydration, and energy.</p>
+                    </section>
+                    <section class="goal-card">
+                        <div class="goal-head">
+                            <span class="pill">Weather</span>
+                            <h2>Today</h2>
+                        </div>
+                        <div id="weather-card" class="weather-card">
+                            <div class="weather-loading">Checking your local weather…</div>
+                        </div>
+                    </section>
+                    <section class="goal-card">
+                        <div class="goal-head">
+                            <span class="pill">Goal planner</span>
+                            <h2>Smart goals</h2>
+                        </div>
+                        <div id="goal-list" class="goal-list">
+                            <div class="goal-pill">Loading goals...</div>
+                        </div>
+                    </section>
+                    <section class="badge-card">
+                        <div class="badge-head">
+                            <span class="pill">Achievements</span>
+                            <h2>Badges earned</h2>
+                        </div>
+                        <div id="badge-list" class="badge-grid">
+                            <div class="badge-pill">Keep logging habits to unlock badges.</div>
+                        </div>
+                    </section>
+                </div>
+                <div class="panel-row">
+                    <article class="metric-card accent-sleep">
+                        <div class="metric-card__label">Sleep Hours</div>
+                        <div class="metric-card__value" id="sleep-value">--</div>
+                    </article>
+                    <article class="metric-card accent-study">
+                        <div class="metric-card__label">Study Hours</div>
+                        <div class="metric-card__value" id="study-value">--</div>
+                    </article>
+                    <article class="metric-card accent-exercise">
+                        <div class="metric-card__label">Exercise Minutes</div>
+                        <div class="metric-card__value" id="exercise-value">--</div>
+                    </article>
+                    <article class="metric-card accent-mood">
+                        <div class="metric-card__label">Mood Rating</div>
+                        <div class="metric-card__value" id="mood-value">--</div>
+                    </article>
+                    <article class="metric-card accent-water">
+                        <div class="metric-card__label">Water Intake</div>
+                        <div class="metric-card__value" id="water-value">--</div>
+                    </article>
+                </div>
+                <div class="panel-row">
+                    <section class="wide-card">
+                        <div class="wide-card__header">
+                            <h2>Weekly Score</h2>
+                        </div>
+                        <div class="wide-card__body">
+                            <div class="score-display" id="habit-score">-- / 100</div>
+                            <div class="dashboard-metrics" id="metric-summary">
+                                <div class="metric-mini">
+                                    <span>Avg Sleep</span><strong id="avg-sleep">--</strong>
+                                </div>
+                                <div class="metric-mini">
+                                    <span>Avg Study</span><strong id="avg-study">--</strong>
+                                </div>
+                                <div class="metric-mini">
+                                    <span>Avg Mood</span><strong id="avg-mood">--</strong>
+                                </div>
+                            </div>
+                            <p class="note">Calculated from sleep, study, exercise, mood, and hydration.</p>
+                            <p class="note" id="correlation-summary"></p>
+                        </div>
+                    </section>
+                    <section class="wide-card">
+                        <div class="wide-card__header">
+                            <h2>Recent Activity</h2>
+                        </div>
+                        <div class="wide-card__body" id="recent-activity"></div>
+                    </section>
+                </div>
+            </section>
+            <section id="habits" class="panel">
+                <div class="habits-topbar">
+                    <div>
+                        <h2>Log Habit Entry</h2>
+                        <p>Track your daily progress and habits.</p>
+                    </div>
+                    <div class="streak-counter" id="streak-display">
+                        <span class="streak-flame">🔥</span>
+                        <span id="streak-days">0</span> <span>day streak</span>
+                    </div>
+                </div>
+                <div class="quick-add-buttons">
+                    <button class="quick-btn" data-field="sleep_hours" data-value="1">+1h Sleep</button>
+                    <button class="quick-btn" data-field="study_hours" data-value="0.5">+0.5h Study</button>
+                    <button class="quick-btn" data-field="exercise_minutes" data-value="20">+20m Exercise</button>
+                    <button class="quick-btn" data-field="water_intake_liters" data-value="0.5">+0.5L Water</button>
+                    <button class="quick-btn" data-field="mood_rating" data-value="1">+Mood</button>
+                </div>
+                <div class="panel-row single-column">
+                    <section class="form-card">
+                        <h2>Manual Entry</h2>
+                        <form id="habit-form">
+                            <label>Date<input type="date" name="date" required /></label>
+                            <label>Sleep Hours<input type="number" name="sleep_hours" step="0.1" min="0" required /></label>
+                            <label>Study Hours<input type="number" name="study_hours" step="0.1" min="0" required /></label>
+                            <label>Exercise Minutes<input type="number" name="exercise_minutes" step="1" min="0" required /></label>
+                            <label>Mood Rating (1-10)<input type="number" name="mood_rating" step="0.1" min="1" max="10" required /></label>
+                            <label>Water Intake (Liters)<input type="number" name="water_intake_liters" step="0.1" min="0" required /></label>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Save Entry</button>
+                                <button type="button" class="btn btn-secondary" id="clear-form">Clear</button>
+                            </div>
+                        </form>
+                        <div class="form-note" id="form-message"></div>
+                    </section>
+                    <section class="form-card">
+                        <h2>Saved Entries</h2>
+                        <div id="habit-list" class="habit-list">
+                            <p class="note">No entries logged yet.</p>
+                        </div>
+                    </section>
+                </div>
+            </section>
+            <section id="analytics" class="panel">
+                <div class="chart-topbar">
+                    <div>
+                        <h2>Analytics</h2>
+                        <p>Visualize your habits and progress with live analytics.</p>
+                    </div>
+                    <button id="refresh-analytics" class="btn btn-secondary">Refresh Analytics</button>
+                </div>
+                <div class="charts-grid">
+                    <article class="chart-card">
+                        <div class="chart-card__title">Sleep Last 7 Days</div>
+                        <canvas id="sleep-chart"></canvas>
+                    </article>
+                    <article class="chart-card">
+                        <div class="chart-card__title">Study Trend</div>
+                        <canvas id="study-trend"></canvas>
+                    </article>
+                    <article class="chart-card full-width">
+                        <div class="chart-card__title">Multi-Metric Comparison</div>
+                        <canvas id="comparison-chart"></canvas>
+                    </article>
+                    <article class="chart-card full-width">
+                        <div class="chart-card__title">Habit Heatmap</div>
+                        <canvas id="heatmap-chart"></canvas>
+                    </article>
+                </div>
+            </section>
+            <section id="insights" class="panel">
+                <div class="insights-topbar">
+                    <div>
+                        <h2>Intelligent Insights</h2>
+                        <p>Actionable guidance based on your data.</p>
+                    </div>
+                    <div class="insights-actions">
+                        <button class="btn btn-secondary" id="toggle-history">Show History</button>
+                        <button class="btn btn-primary" id="open-ai-chat">Ask AI Coach</button>
+                    </div>
+                </div>
+                <div id="insight-list" class="insights-list-new"></div>
+                <div id="ai-chat-panel" class="ai-chat-panel" style="display: none;">
+                    <div class="ai-chat-header">
+                        <h3>AI Coach</h3>
+                        <span>Adaptive guidance for your weekly productivity</span>
+                    </div>
+                    <div id="ai-chat-messages" class="ai-chat-messages"></div>
+                    <div class="chat-input-row">
+                        <input id="ai-chat-input" type="text" placeholder="Ask about your week, habits, or recovery plan..." />
+                        <button id="send-ai-chat" class="btn btn-primary">Send</button>
+                    </div>
+                </div>
+                <div id="insight-history" class="insight-history" style="display: none;">
+                    <h3>Insight Timeline</h3>
+                    <div id="history-timeline" class="history-timeline"></div>
+                </div>
+            </section>
+            <section id="settings" class="panel">
+                <section class="settings-card">
+                    <h2>Settings</h2>
+                    <button id="export-data" class="btn btn-primary">Export Data</button>
+                    <button id="reset-data" class="btn btn-danger">Reset Data</button>
+                    <p class="note">Data is exported to the local project folder as habits_export.csv.</p>
+                </section>
+            </section>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
